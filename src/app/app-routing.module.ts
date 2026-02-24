@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { StudentListComponent } from './components/student-list/student-list.component';
 import { TeacherListComponent } from './components/teacher-list/teacher-list.component';
+import { PaymentFeeComponent } from './components/payment-fee/payment-fee.component';
 
 const routes: Routes = [
  {
@@ -16,6 +17,10 @@ const routes: Routes = [
   {
     path: 'teacher',
     component: TeacherListComponent
+  },
+  {
+    path: 'fee',
+    component: PaymentFeeComponent
   }
 ];
 

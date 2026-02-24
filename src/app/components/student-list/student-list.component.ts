@@ -17,24 +17,35 @@ export class StudentListComponent implements OnInit {
        name: string, 
        age: number }[] = [];
 
-    employees : { name: string, age: number }[] = [];
+  employees : { name: string, age: number }[] = [];
 
 
 
   constructor(private http: HttpClient) {}
-
-
 
   selectStudent(student: Item) {
     this.sendToParent.emit(student); 
   }
 
    ngOnInit(): void {
+    this.getJsonData();
+    
+  }
+
+  getJsonData(){
     this.http.get<{name: string, age: number }[]>('assets/employee.json')
       .subscribe(data => {
         this.employees = data;
       }, error => {
         console.error('Error loading JSON', error);
       });
+
   }
+
+  saveEmployee() {
+  this.http.post('http://localhost:8080/employees', this.employees)
+    .subscribe(res => {
+      console.log('Saved successfully', res);
+    });
+}
 }
