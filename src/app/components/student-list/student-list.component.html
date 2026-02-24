@@ -1,0 +1,23 @@
+<!-- <p>
+  student-list works!
+</p> -->
+
+<div *ngFor="let student of listItems">
+  <p>
+    {{student.id}} - {{student.name}} - {{student.brand}}
+  </p>
+</div>
+<button routerLink="/teacher">pass deta</button>
+<h3>Student List:</h3>
+    <ol>
+      <li *ngFor="let student of students">
+        {{ student.name }} - {{ student.age }} years
+      </li>
+    </ol>
+
+    <h2>Student List</h2>
+<ul>
+  <li *ngFor="let emp of employees">
+    {{ emp.name }} - {{ emp.age }} years
+  </li>
+</ul>

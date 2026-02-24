@@ -1,0 +1,11 @@
+<p>teacher-list works!</p>
+
+<app-student-list (sendToParent)="onStudentSelected($event)"></app-student-list>
+
+<!-- <div *ngIf="selectedStudent">
+  <h3>Selected Student:</h3>
+  <p>{{selectedStudent.id}} - {{selectedStudent.name}} - {{selectedStudent.brand}}</p>
+</div> -->
+
+<h2>Teacher Component</h2>
+  <app-student-list [students]="studentList"></app-student-list>
